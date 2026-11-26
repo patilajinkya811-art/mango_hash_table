@@ -20,13 +20,11 @@ void initialInsertion(int table[]) {
         table[i] = -1;
     }
 
-    cout << "\nLinear Probing Insertion:\n";
-
     for (int i = 0; i < N; i++) {
         int index = hashFunction(keys[i]);
         int startIndex = index;
 
-        while (table[index] != -1) {
+        while (table[index] != -1 && table[index] != keys[i]) {
             index = (index + 1) % TABLE_SIZE;
 
             if (index == startIndex) {
@@ -35,11 +33,10 @@ void initialInsertion(int table[]) {
             }
         }
 
-        if (table[index] == -1) {
+        if (table[index] == keys[i]) {
+            cout << "Duplicate key ignored: " << keys[i] << endl;
+        } else if (table[index] == -1) {
             table[index] = keys[i];
-
-            cout << keys[i] << " inserted at index "
-                 << index << endl;
         }
     }
 }
@@ -64,6 +61,26 @@ void displayTable(int table[]) {
         }
     }
 }
+void searchKey(int table[], int key) {
+    int index = hashFunction(key);
+    int startIndex = index;
+
+    while (table[index] != -1) {
+        if (table[index] == key) {
+            cout << "Key " << key
+                 << " found at index " << index << endl;
+            return;
+        }
+
+        index = (index + 1) % TABLE_SIZE;
+
+        if (index == startIndex) {
+            break;
+        }
+    }
+
+    cout << "Key " << key << " not found.\n";
+}
 int main() {
     int table[TABLE_SIZE];
 
@@ -77,7 +94,9 @@ int main() {
              << " | Hash Index: " << hashFunction(keys[i])
              << endl;
     }
-
+    cout << "\nSearch Tests:\n";
+    searchKey(table, 14);
+    searchKey(table, 99);
     initialInsertion(table);
     displayTable(table);
 

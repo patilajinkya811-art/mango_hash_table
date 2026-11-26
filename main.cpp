@@ -3,6 +3,9 @@ using namespace std;
 
 const int TABLE_SIZE = 23;
 const int N = 20;
+int collisionCount = 0;
+int extraProbes = 0;
+int keysWithCollision = 0;
 
 int keys[N];
 string mangoNames[N] = {
@@ -23,8 +26,19 @@ void initialInsertion(int table[]) {
     for (int i = 0; i < N; i++) {
         int index = hashFunction(keys[i]);
         int startIndex = index;
+        bool hadCollision = false;
 
-        while (table[index] != -1 && table[index] != keys[i]) {
+        while (table[index] != -1) {
+            if (table[index] == keys[i]) {
+                cout << "Duplicate key ignored: "
+                     << keys[i] << endl;
+                break;
+            }
+
+            collisionCount++;
+            extraProbes++;
+            hadCollision = true;
+
             index = (index + 1) % TABLE_SIZE;
 
             if (index == startIndex) {
@@ -33,10 +47,12 @@ void initialInsertion(int table[]) {
             }
         }
 
-        if (table[index] == keys[i]) {
-            cout << "Duplicate key ignored: " << keys[i] << endl;
-        } else if (table[index] == -1) {
+        if (table[index] == -1) {
             table[index] = keys[i];
+        }
+
+        if (hadCollision) {
+            keysWithCollision++;
         }
     }
 }
@@ -81,6 +97,18 @@ void searchKey(int table[], int key) {
 
     cout << "Key " << key << " not found.\n";
 }
+void displayStatistics() {
+    double loadFactor = (double)N / TABLE_SIZE;
+
+    cout << "\nHASH TABLE STATISTICS\n";
+    cout << "Total records: " << N << endl;
+    cout << "Table size: " << TABLE_SIZE << endl;
+    cout << "Keys experiencing collisions: "
+         << keysWithCollision << endl;
+    cout << "Collision events: " << collisionCount << endl;
+    cout << "Extra probes: " << extraProbes << endl;
+    cout << "Load factor: " << loadFactor << endl;
+}
 int main() {
     int table[TABLE_SIZE];
 
@@ -94,11 +122,15 @@ int main() {
              << " | Hash Index: " << hashFunction(keys[i])
              << endl;
     }
+
+    initialInsertion(table);
+    displayTable(table);
+
     cout << "\nSearch Tests:\n";
     searchKey(table, 14);
     searchKey(table, 99);
-    initialInsertion(table);
-    displayTable(table);
+
+    displayStatistics();
 
     return 0;
 }

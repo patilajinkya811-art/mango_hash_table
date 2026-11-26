@@ -14,18 +14,26 @@ void initialInsertion(int table[]) {
         table[i] = -1;
     }
 
-    cout << "\nInitial Hash Table Insertion:\n";
+    cout << "\nLinear Probing Insertion:\n";
 
     for (int i = 0; i < N; i++) {
         int index = hashFunction(keys[i]);
+        int startIndex = index;
+
+        while (table[index] != -1) {
+            index = (index + 1) % TABLE_SIZE;
+
+            if (index == startIndex) {
+                cout << "Hash table is full!\n";
+                break;
+            }
+        }
 
         if (table[index] == -1) {
             table[index] = keys[i];
+
             cout << keys[i] << " inserted at index "
                  << index << endl;
-        } else {
-            cout << "Collision for key " << keys[i]
-                 << " at index " << index << endl;
         }
     }
 }

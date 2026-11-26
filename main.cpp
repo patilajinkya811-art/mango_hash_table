@@ -9,12 +9,31 @@ int keys[N];
 int hashFunction(int key) {
     return key % TABLE_SIZE;
 }
+void initialInsertion(int table[]) {
+    for (int i = 0; i < TABLE_SIZE; i++) {
+        table[i] = -1;
+    }
 
+    cout << "\nInitial Hash Table Insertion:\n";
+
+    for (int i = 0; i < N; i++) {
+        int index = hashFunction(keys[i]);
+
+        if (table[index] == -1) {
+            table[index] = keys[i];
+            cout << keys[i] << " inserted at index "
+                 << index << endl;
+        } else {
+            cout << "Collision for key " << keys[i]
+                 << " at index " << index << endl;
+        }
+    }
+}
 int main() {
+    int table[TABLE_SIZE];
+
     cout << "Personalized Mango Dataset\n";
     cout << "PRN: 202501100114\n\n";
-
-    cout << "Generated Keys and Hash Values:\n";
 
     for (int i = 0; i < N; i++) {
         keys[i] = (114 + 13 * i) % 100;
@@ -23,6 +42,8 @@ int main() {
              << " | Hash Index: " << hashFunction(keys[i])
              << endl;
     }
+
+    initialInsertion(table);
 
     return 0;
 }

@@ -5,7 +5,13 @@ const int TABLE_SIZE = 23;
 const int N = 20;
 
 int keys[N];
-
+string mangoNames[N] = {
+    "Alphonso", "Kesar", "Dasheri", "Langra",
+    "Banganapalli", "Totapuri", "Neelam", "Amrapali",
+    "Chausa", "Himsagar", "Pairi", "Mallika",
+    "Raspuri", "Mankurad", "Fazli", "Suvarnarekha",
+    "Imam Pasand", "Vanraj", "Gulab Khas", "Bombay Green"
+};
 int hashFunction(int key) {
     return key % TABLE_SIZE;
 }
@@ -37,6 +43,27 @@ void initialInsertion(int table[]) {
         }
     }
 }
+void displayTable(int table[]) {
+    cout << "\nMANGO HASH TABLE\n";
+    cout << "Index\tKey\tMango Variety\n";
+
+    for (int i = 0; i < TABLE_SIZE; i++) {
+        cout << i << "\t";
+
+        if (table[i] == -1) {
+            cout << "Empty\n";
+        } else {
+            cout << table[i] << "\t";
+
+            for (int j = 0; j < N; j++) {
+                if (keys[j] == table[i]) {
+                    cout << mangoNames[j] << endl;
+                    break;
+                }
+            }
+        }
+    }
+}
 int main() {
     int table[TABLE_SIZE];
 
@@ -52,6 +79,7 @@ int main() {
     }
 
     initialInsertion(table);
+    displayTable(table);
 
     return 0;
 }
